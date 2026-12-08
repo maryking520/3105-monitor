@@ -499,6 +499,7 @@
 "installed.kind.patch" = "补丁 · .3105";
 "installed.kind.wallpaper" = "壁纸 · .tendies";
 "tab.search" = "搜索";
+"tab.monitor" = "监测";
 "repository.explore" = "探索";
 "repository.sources" = "软件源";
 "repository.search" = "搜索";
