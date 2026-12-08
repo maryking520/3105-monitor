@@ -499,6 +499,7 @@
 "installed.kind.patch" = "Patch · .3105";
 "installed.kind.wallpaper" = "Wallpaper · .tendies";
 "tab.search" = "Search";
+"tab.monitor" = "Monitor";
 "repository.explore" = "Explore";
 "repository.sources" = "Sources";
 "repository.search" = "Search";
