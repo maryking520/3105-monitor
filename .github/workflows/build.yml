@@ -1,0 +1,46 @@
+name: Build 3105-monitor IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build unsigned .app
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ThreeOneOSFive.xcodeproj \
+            -target 3105 \
+            -configuration Release \
+            -sdk iphoneos \
+            CONFIGURATION_BUILD_DIR="$(pwd)/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            | tail -n 60
+
+      - name: Package unsigned .ipa
+        run: |
+          APP_PATH=$(find build -type d -name "3105.app" | head -n 1)
+          test -n "$APP_PATH" || APP_PATH=$(find . -type d -name "3105.app" | head -n 1)
+          echo "APP_PATH=$APP_PATH"
+          test -n "$APP_PATH" || { echo "::error::3105.app not found"; exit 1; }
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry 3105-monitor-unsigned.ipa Payload
+          ls -lh 3105-monitor-unsigned.ipa
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3105-monitor-unsigned-ipa
+          path: 3105-monitor-unsigned.ipa
+          retention-days: 30
