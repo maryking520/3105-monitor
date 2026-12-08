@@ -499,6 +499,7 @@
 "installed.kind.patch" = "Patch · .3105";
 "installed.kind.wallpaper" = "Hình nền · .tendies";
 "tab.search" = "Tìm kiếm";
+"tab.monitor" = "Giám sát";
 "repository.explore" = "Khám phá";
 "repository.sources" = "Nguồn";
 "repository.search" = "Tìm kiếm";
