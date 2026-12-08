@@ -1,3 +1,4 @@
+
 import Foundation
 
 enum AppSection: Int, CaseIterable, Identifiable {
@@ -7,6 +8,7 @@ enum AppSection: Int, CaseIterable, Identifiable {
     case installed
     case files
     case search
+    case monitor
 
     var id: Int { rawValue }
 }
